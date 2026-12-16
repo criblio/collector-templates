@@ -1,0 +1,26 @@
+{
+  "id": "netapi-compromised-ips",
+  "minRawLength": 256,
+  "description": "One event per attacker IP from the NetAPI compromised IPs feed (JSON Lines)",
+  "rules": [
+    {
+      "condition": "true",
+      "type": "json",
+      "timestampAnchorRegex": "/\"last_seen\":\"/",
+      "timestamp": {
+        "type": "auto",
+        "length": 150
+      },
+      "timestampTimezone": "UTC",
+      "timestampEarliest": "-420weeks",
+      "timestampLatest": "+1week",
+      "maxEventBytes": 51200,
+      "disabled": false,
+      "parserEnabled": false,
+      "shouldUseDataRaw": false,
+      "jsonExtractAll": true,
+      "eventBreakerRegex": "/[\\n\\r]+(?!\\s)/",
+      "name": "netapi-compromised-ips"
+    }
+  ]
+}
