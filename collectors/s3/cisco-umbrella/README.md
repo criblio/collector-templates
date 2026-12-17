@@ -10,10 +10,10 @@ You must replace two placeholders in the configuration:
 
 `'your_account_id'` in the Path expression with your account ID
 
-And you'll need to configure auth o your own
+And you'll need to configure auth on your own
 
 
-Update the schedule to preference. By default it's set to run every 10 minutes, looking at a 10 minute window 30 mins ago: `-30m@m` to `-20m@m`.
+Update the schedule to preference. By default it's set to run every 10 minutes, looking at a 10 minute window 30 mins ago: `-30m@m` to `-20m@m`. The gap is due to Cisco sometimes being slow to update the bucket contents. We want to give them time to settle.
 
 
 ### Event Breaker
