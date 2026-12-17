@@ -2,6 +2,10 @@
 
 This collector template allows you to collect IoC information from the Abuse.ch Threat Fox API.
 
+# NOTE!!!
+
+This service now requires a login ID. Find more info [here](https://threatfox.abuse.ch/api/)
+
 # Installation
 
 1) Copy the contents of breaker.json
