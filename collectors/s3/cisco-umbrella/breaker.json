@@ -1,0 +1,25 @@
+{
+  "id": "cisco",
+  "lib": "custom",
+  "minRawLength": 256,
+  "rules": [
+    {
+      "condition": "true",
+      "type": "regex",
+      "timestampAnchorRegex": "/^/",
+      "timestamp": {
+        "type": "auto",
+        "length": 25
+      },
+      "timestampTimezone": "UTC",
+      "timestampEarliest": "-420weeks",
+      "timestampLatest": "+1week",
+      "maxEventBytes": 512000,
+      "disabled": false,
+      "parserEnabled": false,
+      "eventBreakerRegex": "/[\\n\\r]+(?!\\s)/",
+      "name": "umbrella"
+    }
+  ],
+  "description": "Cisco Umbrella"
+}

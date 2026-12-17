@@ -1,0 +1,66 @@
+{
+  "type": "collection",
+  "ttl": "4h",
+  "ignoreGroupJobsLimit": false,
+  "removeFields": [],
+  "resumeOnBoot": false,
+  "schedule": {
+    "cronSchedule": "*/10 * * * *",
+    "maxConcurrentRuns": 1,
+    "skippable": true,
+    "run": {
+      "rescheduleDroppedTasks": true,
+      "maxTaskReschedule": 1,
+      "logLevel": "info",
+      "jobTimeout": "0",
+      "mode": "run",
+      "timeRangeType": "relative",
+      "timeWarning": {},
+      "expression": "true",
+      "minTaskSize": "1MB",
+      "maxTaskSize": "10MB",
+      "earliest": "-30m@m",
+      "latest": "-20m@m"
+    },
+    "enabled": true
+  },
+  "streamtags": [],
+  "workerAffinity": false,
+  "collector": {
+    "conf": {
+      "parquetChunkSizeMB": 5,
+      "parquetChunkDownloadTimeout": 600,
+      "partitioningScheme": "none",
+      "awsAuthenticationMethod": "auto",
+      "enableAssumeRole": false,
+      "durationSeconds": 3600,
+      "maxBatchSize": 10,
+      "recurse": true,
+      "reuseConnections": true,
+      "rejectUnauthorized": true,
+      "verifyPermissions": false,
+      "disableTimeFilter": false,
+      "bucket": "`cisco-managed-us-west-1`",
+      "path": "'your_account_id/dnslogs/${_time:%Y-%m-%d}/${__year}-${__month}-${__day}-${_time:%H}-${_time:%M}-${__random}.${__ext}'"
+    },
+    "destructive": false,
+    "encoding": "utf8",
+    "type": "s3"
+  },
+  "input": {
+    "type": "collection",
+    "staleChannelFlushMs": 10000,
+    "sendToRoutes": true,
+    "preprocess": {
+      "disabled": true
+    },
+    "throttleRatePerSec": "0",
+    "throttleBurstDisabled": false,
+    "breakerRulesets": [
+      "cisco"
+    ]
+  },
+  "description": "Collect from CU at regular intervals",
+  "savedState": {},
+  "id": "cisco_umbrella"
+}
